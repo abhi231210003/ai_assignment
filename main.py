@@ -75,7 +75,7 @@ class Retriever:
         return results
 
 
-def genereate_answer(question,retrieved_chunks):
+def generate_answer(question,retrieved_chunks):
     context_parts=[]
     for chunk in retrieved_chunks:
         context_parts.append(f"source:{chunk['doc_name']}\n"f"{chunk['text']}")
@@ -84,14 +84,14 @@ def genereate_answer(question,retrieved_chunks):
     prompt=f"""Question:{question}
     Handbook context:{context}"""
     response=client.models.generate_content(
-        model="gemini-3.7-flash",
+        model="gemini-3.6-flash",
         contents=prompt,
         
     )
     return response.text.strip()
 
 def answer(question:str)->dict:
-    retrieved_chunks=retriever.retriever(question,top_k=5)
+    retrieved_chunks=retriever.Retriever(question,top_k=5)
     answer_text = generate_answer(question,retrieved_chunks)
     if answer_text=="The handbook does not cover this.":
         return {
@@ -102,7 +102,7 @@ def answer(question:str)->dict:
     citations=[]
     for chunk in retrieved_chunks:
         doc_name=chunk["doc_name"]
-        if doc_name not in citaitons:
+        if doc_name not in citations:
             citations.append(doc_name)
     return {
         "answer":answer_text,
@@ -133,23 +133,15 @@ if __name__=="__main__":
     retriever = Retriever(chunks)
     print("retriever ready")
 
-    question="what are fuel charges?"
+    question=input("Ask your question: ")
     print("\nQuestion")
 
-    result= answer(question)
+    result=answer(question)
     print("question:",question)
     print("answer:",result['answer'])
     print("supported:",result['supported'])
     print("citations:",result['citations']  )
 
-    # for i,chunk in enumerate(chunks[:5]):
-    #     print("\n"+"="*60)
-    #     print(f"Chunk {i+1}")
-    #     print(f"Document:{chunk['doc_name']}")
-    #     print(f"Text:{chunk['text']}")
-
-    # for document in documents:
-    #     print(document["doc_name"])
 
 
     
