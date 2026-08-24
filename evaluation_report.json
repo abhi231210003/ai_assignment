@@ -1,0 +1,108 @@
+[
+  {
+    "id": "P1",
+    "question": "What is the DIM divisor for international shipments?",
+    "answer": "The DIM divisor for international shipments is 166.",
+    "citations": [
+      "dimensional-weight",
+      "customs-documentation",
+      "returns-rma",
+      "declared-value-insurance",
+      "proof-of-delivery"
+    ],
+    "supported": true,
+    "expected_answer": "166. (Domestic, including Alaska, Hawaii and Puerto Rico, uses 139.)",
+    "status": "PASS"
+  },
+  {
+    "id": "P2",
+    "question": "What are the dock hours at the Newark facility?",
+    "answer": "Based on the provided handbook context, the dock hours for the Newark, NJ (EWR-1) facility are:\n\n* **Mon\u2013Fri:** 06:00\u201322:00\n* **Sat:** 07:00\u201314:00",
+    "citations": [
+      "escalation-policy-v2",
+      "facility-directory",
+      "escalation-policy-v3"
+    ],
+    "supported": true,
+    "expected_answer": "Monday to Friday 06:00-22:00 and Saturday 07:00-14:00, local time.",
+    "status": "PASS"
+  },
+  {
+    "id": "P3",
+    "question": "If a customer declares no value on a shipment, what is Meridian liable for?",
+    "answer": "Based on the provided handbook context, if no higher value is declared at the time of tender, Meridian is liable for its default carrier liability of **$100 per shipment**. \n\n*(Note: If the shipment is tendered under a released value waiver, liability is $0.50 per pound).*",
+    "citations": [
+      "declared-value-insurance",
+      "claim-eligibility",
+      "customs-documentation",
+      "escalation-policy-v3"
+    ],
+    "supported": true,
+    "expected_answer": "$100 per shipment -- the default carrier liability, regardless of actual value.",
+    "status": "PASS"
+  },
+  {
+    "id": "P4",
+    "question": "Can standalone lithium-ion cells rated above 100 Wh ship on Meridian ground service?",
+    "answer": "No. Standalone lithium-ion cells rated above 100 Wh are never accepted on any Meridian service.",
+    "citations": [
+      "hazmat-restrictions",
+      "declared-value-insurance",
+      "proof-of-delivery",
+      "fuel-surcharge"
+    ],
+    "supported": true,
+    "expected_answer": "No. Standalone lithium-ion cells above 100 Wh are never accepted on any service.",
+    "status": "PASS"
+  },
+  {
+    "id": "P5",
+    "question": "How long does a customer have to file a damage claim?",
+    "answer": "Based on the provided handbook context, a customer has **21 calendar days** from the delivery scan to file a damage claim. Claims filed after 21 calendar days are ineligible and closed without review.",
+    "citations": [
+      "claim-eligibility",
+      "claims-processing",
+      "returns-rma",
+      "declared-value-insurance"
+    ],
+    "supported": true,
+    "expected_answer": "21 calendar days from the delivery scan (or from the scheduled delivery date for a lost shipment).",
+    "status": "PASS"
+  },
+  {
+    "id": "P6",
+    "question": "What documents are required at tender for a cross-border shipment?",
+    "answer": "Based on the provided handbook context, every cross-border shipment requires the following at tender:\n\n* **Commercial invoice** (three copies, showing per-line HS code, country of origin, and declared value in USD)\n* **Packing list** matching the commercial invoice line for line\n* **Certificate of origin** (where a trade agreement rate is claimed)\n* **Importer of record details** (name, address, and tax ID)\n* **Power of attorney** on file with Meridian's customs broker, valid for the importer of record",
+    "citations": [
+      "proof-of-delivery",
+      "customs-documentation",
+      "fuel-surcharge",
+      "declared-value-insurance"
+    ],
+    "supported": true,
+    "expected_answer": "Commercial invoice in triplicate with HS codes, country of origin and USD declared value; a matching packing list; a certificate of origin where a trade agreement rate is claimed; importer of record name, address and tax ID; and a power of attorney on file with Meridian's customs broker.",
+    "status": "PASS"
+  },
+  {
+    "id": "P7",
+    "question": "What is the fuel surcharge for Zone 4?",
+    "answer": "The fuel surcharge for Zone 4 (Interregional, 700 to 1,099 mi) is 11.0%.",
+    "citations": [
+      "fuel-surcharge",
+      "customer-onboarding",
+      "proof-of-delivery"
+    ],
+    "supported": true,
+    "expected_answer": "11.0%, applied to the line-haul charge only.",
+    "status": "PASS"
+  },
+  {
+    "id": "P8",
+    "question": "What is Meridian's employee vacation policy?",
+    "answer": "The handbook does not cover this.",
+    "citations": [],
+    "supported": false,
+    "expected_answer": "Not answerable from this corpus. The handbook covers operations, not HR policy.",
+    "status": "PASS"
+  }
+]
